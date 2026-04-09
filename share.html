@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Поделиться едой</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f5f5f5;
+  margin: 0;
+}
+
+/* Заголовок */
+.header {
+  padding: 15px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  background: white;
+}
+
+/* Контейнер */
+.container {
+  padding: 15px;
+  max-width: 400px;
+  margin: auto;
+}
+
+/* Форма */
+.form {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+textarea {
+  resize: none;
+  height: 80px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+/* Успех */
+.success {
+  display: none;
+  text-align: center;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  color: green;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Поделиться едой</div>
+
+<div class="container">
+
+  <!-- Форма -->
+  <div class="form" id="formBlock">
+    
+    <input type="text" placeholder="Название (или имя)" id="name">
+
+    <select id="type">
+      <option value="">Кто вы?</option>
+      <option>Супермаркет</option>
+      <option>Кафе</option>
+      <option>Частное лицо</option>
+    </select>
+
+    <input type="file" id="image" accept="image/*">
+
+    <input type="text" placeholder="Что отдаёте (на 1 человека)" id="food">
+
+    <textarea placeholder="Причина отдачи" id="reason"></textarea>
+
+    <input type="number" placeholder="Количество людей" id="count">
+
+    <input type="time" id="time">
+
+    <input type="text" placeholder="Адрес" id="place">
+
+    <button onclick="submitForm()">Создать акцию</button>
+
+  </div>
+
+  <!-- Успешно -->
+  <div class="form success" id="successBlock">
+    <h2>Акция создана 🎉</h2>
+    <p>Она появится на карте и в списке акций</p>
+
+    <a href="index.html" class="back">← На главную</a>
+  </div>
+
+</div>
+
+<script>
+function submitForm() {
+  let name = document.getElementById("name").value;
+  let type = document.getElementById("type").value;
+  let food = document.getElementById("food").value;
+  let reason = document.getElementById("reason").value;
+  let count = document.getElementById("count").value;
+  let time = document.getElementById("time").value;
+  let place = document.getElementById("place").value;
+  let imageInput = document.getElementById("image");
+
+  if (!name || !type || !food || !count || !time || !place) {
+    alert("Заполните все поля!");
+    return;
+  }
+    
+   alert("Акция успешно оформлена! 🎉");
+
+  }
+
+  function saveEvent(image) {
+    let event = {
+      name,
+      type,
+      food,
+      reason,
+      count,
+      time,
+      place,
+      image
+    };
+
+    let events = JSON.parse(localStorage.getItem("events")) || [];
+    events.push(event);
+
+    localStorage.setItem("events", JSON.stringify(events));
+
+    document.getElementById("formBlock").style.display = "none";
+    document.getElementById("successBlock").style.display = "block";
+  }
+
+  if (imageInput.files[0]) {
+    let reader = new FileReader();
+    reader.onload = function(e) {
+      saveEvent(e.target.result);
+    };
+    reader.readAsDataURL(imageInput.files[0]);
+  } else {
+    saveEvent(null);
+  }
+
+</script>
+
+
+</body>
+</html>

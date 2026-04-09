@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Запись</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Форма */
+.form {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+
+/* Результат */
+.result {
+  text-align: center;
+  display: none;
+}
+
+.result img {
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form" id="formBlock">
+  <h2>Записаться</h2>
+
+  <input type="text" placeholder="Фамилия и имя" id="name">
+  <input type="number" placeholder="Возраст" id="age">
+  <input type="tel" placeholder="Номер телефона" id="phone">
+
+  <button onclick="generateQR()">Записаться</button>
+</div>
+
+<div class="form result" id="resultBlock">
+  <h2>Вы успешно записались ✅</h2>
+  <p>Покажите этот QR-код при получении еды</p>
+
+  <img id="qr">
+
+  <br><br>
+  <a href="index.html">← На главную</a>
+</div>
+
+
+<!-- QR библиотека -->
+<script src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=test"></script>
+
+<script>
+function generateQR() {
+  let name = document.getElementById("name").value;
+  let age = document.getElementById("age").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !age || !phone) {
+    alert("Заполните все поля!");
+    return;
+  }
+
+  let data = name + " | " + age + " | " + phone;
+
+  let qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(data);
+
+  document.getElementById("qr").src = qrUrl;
+
+  document.getElementById("formBlock").style.display = "none";
+  document.getElementById("resultBlock").style.display = "block";
+}
+</script>
+
+</body>
+</html>

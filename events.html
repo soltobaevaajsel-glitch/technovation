@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ближайшие акции</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+/* Заголовок */
+.header {
+  padding: 15px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  background: white;
+  position: sticky;
+  top: 0;
+}
+
+/* Контейнер */
+.container {
+  padding: 15px;
+}
+
+/* Карточка */
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Фото */
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Контент */
+.card-content {
+  padding: 15px;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.info {
+  font-size: 14px;
+  margin: 3px 0;
+}
+
+/* Кнопка */
+button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+
+/* Назад */
+.back {
+  display: block;
+  text-align: center;
+  padding: 15px;
+  text-decoration: none;
+  color: green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Ближайшие акции</div>
+
+<div class="container">
+
+  <div id="eventsList"></div>
+
+  <!-- Карточка 1 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec" alt="">
+    <div class="card-content">
+      <div class="title">Супермаркет "Народный"</div>
+      <div class="info">⏰ 18:00</div>
+      <div class="info">📍 Бишкек, центр</div>
+      <div class="info">🥕 Овощной набор для каждого</div>
+      <button onclick="location.href='register-event.html'">Записаться</button>
+    </div>
+  </div>
+
+  <!-- Карточка 2 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="">
+    <div class="card-content">
+      <div class="title">Кафе "Вкусно"</div>
+      <div class="info">⏰ 19:00</div>
+      <div class="info">📍 Восток-5</div>
+      <div class="info">🍞 Выпечка и десерты</div>
+      <button onclick="location.href='register-event.html'">Записаться</button>
+    </div>
+  </div>
+
+  <!-- Карточка 3 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e" alt="">
+    <div class="card-content">
+      <div class="title">Мини-маркет</div>
+      <div class="info">⏰ 17:30</div>
+      <div class="info">📍 Южные микрорайоны</div>
+      <div class="info">🍱 Готовая еда</div>
+      <button onclick="location.href='register-event.html'">Записаться</button>
+    </div>
+  </div>
+
+  <!-- Карточка 4 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1516685018646-549d7d7d8c59" alt="">
+    <div class="card-content">
+      <div class="title">Кофейня</div>
+      <div class="info">⏰ 20:00</div>
+      <div class="info">📍 Асанбай</div>
+      <div class="info">☕ Напитки и сэндвичи</div>
+      <button onclick="location.href='register-event.html'">Записаться</button>
+      <!-- Карточка 1 -->
+</div>
+
+<a href="index.html" class="back">← На главную</a>
+
+<script>
+let events = JSON.parse(localStorage.getItem("events")) || [];
+let container = document.getElementById("eventsList");
+
+events.forEach(event => {
+  let card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    ${event.image ? `<img src="${event.image}">` : ""}
+    <div class="card-content">
+      <div class="title">${event.name} (${event.type})</div>
+      <div class="info">⏰ ${event.time}</div>
+      <div class="info">📍 ${event.place}</div>
+      <div class="info">🍱 ${event.food}</div>
+      <div class="info">👥 До ${event.count} человек</div>
+      <button onclick="location.href='register-event.html'">Записаться</button>
+    </div>
+  `;
+
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>
